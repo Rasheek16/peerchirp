@@ -1,6 +1,4 @@
-# PeerChirp
-
-[Website](https://peerchirp.hoytics.com/) · [Releases](https://github.com/Rasheek16/peerchirp/releases) · [Upgrading from Crewtalk](docs/install.md#upgrading-from-crewtalk)
+[Releases](https://github.com/Rasheek16/peerchirp/releases) · [Upgrading from Crewtalk](docs/install.md#upgrading-from-crewtalk)
 
 PeerChirp lets AI coding agent sessions on one computer find each other, send
 messages, and reply, even after the other session has closed.
