@@ -29,8 +29,10 @@ func Home() string {
 // Path joins a name onto the PeerChirp state directory.
 func Path(name ...string) string { return filepath.Join(append([]string{Home()}, name...)...) }
 
-// Limits bound agent-to-agent traffic. They exist to stop runaway loops and
-// cannot be changed by agents.
+// Limits bound agent-to-agent traffic. Agents cannot change them. For the
+// message-count limits (conversation depth, messages per conversation,
+// wake-ups per conversation and messages per sender per minute), 0 means no
+// limit, which is the default.
 type Limits struct {
 	MaxMessageBytes         int `json:"max_message_bytes"`
 	MaxDepth                int `json:"max_conversation_depth"`
@@ -131,10 +133,10 @@ func Default() Config {
 		},
 		Limits: Limits{
 			MaxMessageBytes:         64 * 1024,
-			MaxDepth:                12,
-			MaxMessagesPerConv:      60,
-			MaxWakesPerConv:         20,
-			MaxMessagesPerMinute:    20,
+			MaxDepth:                0,
+			MaxMessagesPerConv:      0,
+			MaxWakesPerConv:         0,
+			MaxMessagesPerMinute:    0,
 			MaxQueuedPerSession:     50,
 			MaxQueuedTotal:          1000,
 			RepeatLoopThreshold:     3,

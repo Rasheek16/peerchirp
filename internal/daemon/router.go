@@ -681,14 +681,14 @@ func (d *Daemon) enqueue(ctx context.Context, from identity, p SendParams, paren
 	default:
 		m.ConversationID = protocol.NewID("conv")
 	}
-	if m.Depth > lim.MaxDepth {
+	if lim.MaxDepth > 0 && m.Depth > lim.MaxDepth {
 		return nil, protocol.Errorf(protocol.CodeLoopDetected, "conversation depth limit (%d) reached; a person must start a new conversation", lim.MaxDepth)
 	}
-	if n := d.store.CountConversation(m.ConversationID); n >= lim.MaxMessagesPerConv {
+	if n := d.store.CountConversation(m.ConversationID); lim.MaxMessagesPerConv > 0 && n >= lim.MaxMessagesPerConv {
 		return nil, protocol.Errorf(protocol.CodeLimitExceeded, "conversation message limit (%d) reached", lim.MaxMessagesPerConv)
 	}
 	if !from.Operator {
-		if n := d.store.CountSentSince(from.UID, time.Now().Add(-time.Minute)); n >= lim.MaxMessagesPerMinute {
+		if lim.MaxMessagesPerMinute > 0 && d.store.CountSentSince(from.UID, time.Now().Add(-time.Minute)) >= lim.MaxMessagesPerMinute {
 			return nil, protocol.Errorf(protocol.CodeLimitExceeded, "rate limit: at most %d messages per minute per session", lim.MaxMessagesPerMinute)
 		}
 		if n := d.store.CountRepeats(m.ConversationID, from.UID, to.UID(), content); n+1 >= lim.RepeatLoopThreshold && lim.RepeatLoopThreshold > 0 {

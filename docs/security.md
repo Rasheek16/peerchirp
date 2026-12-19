@@ -114,11 +114,15 @@ restrict which sessions may message which.
 Agents that answer each other can loop. PeerChirp enforces limits that agents
 cannot change:
 
-- conversation depth (default 12 hops);
-- messages per conversation (60) and per sender per minute (20);
 - the same message repeated in one conversation (3);
-- automatic wake-ups per conversation (20);
 - queue sizes, concurrent turns (3), turn timeout (30 min), message size (64 KiB).
+
+By default there is no limit on how many messages agents exchange: no cap on
+conversation depth, messages per conversation, messages per sender per
+minute or automatic wake-ups per conversation. Set
+`limits.max_conversation_depth`, `limits.max_messages_per_conversation`,
+`limits.max_messages_per_sender_per_minute` or
+`limits.max_wakeups_per_conversation` to add one.
 
 A refused message fails with `loop_detected` or `limit_exceeded`, and a
 person has to start a new conversation.

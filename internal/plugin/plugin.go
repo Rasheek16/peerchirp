@@ -30,7 +30,7 @@ const Name = "peerchirp"
 const ID = Name + "@" + Name
 
 // Version is the plugin version; it follows PeerChirp's.
-const Version = "0.2.0"
+const Version = "0.2.1"
 
 const (
 	description = "Talk to other AI agent sessions on this computer: ask Claude Code, Codex, Hermes or Antigravity, hand work off, and get replies back in this session."

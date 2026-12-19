@@ -167,9 +167,10 @@ that an answer may still come later.
 
 ## `loop_detected`
 
-A conversation reached the depth limit, or one message was repeated too
-often. That is deliberate. A person starts a new conversation, or raises
-`limits.max_conversation_depth` if long exchanges are expected.
+One message was repeated too often in a conversation, or the conversation
+reached a depth limit you set in `limits.max_conversation_depth`. That is
+deliberate. A person starts a new conversation, or raises or removes the
+limit (`0` means no limit).
 
 ## Messages after a crash show `delivery_uncertain` or execution `unknown`
 

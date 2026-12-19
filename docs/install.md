@@ -340,10 +340,14 @@ daemon with the new settings.
 | `providers.<agent>.show_in_app` | `true` | Add a session PeerChirp created to the agent's desktop app when the app leaves it out. Only the Claude desktop app does; adding a session brings its window to the front |
 | `limits.*` | see below | Loop and resource limits |
 
-Limits (defaults): message size 64 KiB, conversation depth 12, 60 messages
-per conversation, 20 wake-ups per conversation, 20 messages per sender per
-minute, the same message at most 3 times per conversation, 3 concurrent turns,
-30-minute turn timeout, 6 delivery attempts, 72-hour expiry, 30-day retention.
+Limits (defaults): message size 64 KiB, the same message at most 3 times per
+conversation, 3 concurrent turns, 30-minute turn timeout, 6 delivery attempts,
+72-hour expiry, 30-day retention.
+
+There is no limit on how many messages agents exchange. To set one, use
+`limits.max_conversation_depth`, `limits.max_messages_per_conversation`,
+`limits.max_wakeups_per_conversation` or
+`limits.max_messages_per_sender_per_minute`; `0` means no limit.
 
 ## Uninstall
 

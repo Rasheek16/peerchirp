@@ -423,6 +423,28 @@ func TestDepthLimit(t *testing.T) {
 	}
 }
 
+// By default PeerChirp does not cap how deep a conversation goes, how many
+// messages it holds or how fast a session sends.
+func TestNoMessageCountLimitsByDefault(t *testing.T) {
+	d, _, _ := testDaemon(t, nil)
+	r, err := send(t, d, "a", SendParams{To: "fake:b", Message: "m0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := r.MessageID
+	for i := 1; i <= 70; i++ {
+		who := "b"
+		if i%2 == 0 {
+			who = "a"
+		}
+		res, err := d.reply(context.Background(), caller(who), replyParams{MessageID: id, Message: fmt.Sprintf("m%d", i)})
+		if err != nil {
+			t.Fatalf("message %d was refused: %v", i, err)
+		}
+		id = res.(sendResult).MessageID
+	}
+}
+
 func TestRateLimit(t *testing.T) {
 	d, _, _ := testDaemon(t, func(c *config.Config) { c.Limits.MaxMessagesPerMinute = 2 })
 	send(t, d, "a", SendParams{To: "fake:b", Message: "1"})

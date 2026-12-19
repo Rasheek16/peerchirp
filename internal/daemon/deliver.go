@@ -367,7 +367,7 @@ func (d *Daemon) deliver(m protocol.Message) {
 			d.wait(m, "the recipient's next turn (automatic wake-up is disabled)", time.Minute)
 			return
 		}
-		if n := d.store.CountEvents(m.ConversationID, "wake"); n >= cfg.Limits.MaxWakesPerConv {
+		if cfg.Limits.MaxWakesPerConv > 0 && d.store.CountEvents(m.ConversationID, "wake") >= cfg.Limits.MaxWakesPerConv {
 			d.fail(m, protocol.Errorf(protocol.CodeLimitExceeded, "wake-up budget for this conversation (%d) is used up", cfg.Limits.MaxWakesPerConv))
 			return
 		}

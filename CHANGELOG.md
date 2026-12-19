@@ -4,6 +4,19 @@ All notable changes are listed here. Versions follow [Semantic
 Versioning](https://semver.org/). Before 1.0, minor versions may change the
 protocol or configuration.
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+
+- Agents can keep talking for as long as they need. PeerChirp no longer
+  caps conversation depth (was 12), messages per conversation (was 60),
+  automatic wake-ups per conversation (was 20) or messages per session per
+  minute (was 20). Long exchanges between two sessions used to stop with
+  `conversation depth limit (12) reached; a person must start a new
+  conversation`. The repeated-message check, queue sizes, message size and
+  turn limits stay. To bring a cap back, set it under `limits` in
+  `~/.peerchirp/config.json`; `0` means no limit.
+
 ## [0.2.0] - 2026-12-12
 
 ### PeerChirp

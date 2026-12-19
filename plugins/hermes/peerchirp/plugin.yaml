@@ -1,5 +1,5 @@
 name: peerchirp
-version: 0.2.0
+version: 0.2.1
 description: "Talk to other AI agent sessions on this computer: ask Claude Code, Codex, Hermes or Antigravity, hand work off, and get replies back in this session."
 author: "PeerChirp contributors"
 provides_tools:

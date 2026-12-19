@@ -118,7 +118,7 @@ func (d *Daemon) claimForWake(uid, provider string) (HookReply, bool) {
 		if m.Delivery.Mode == "queue" || (m.Delivery.Wake != nil && !*m.Delivery.Wake) {
 			continue
 		}
-		if d.store.CountEvents(m.ConversationID, "wake") >= cfg.Limits.MaxWakesPerConv {
+		if cfg.Limits.MaxWakesPerConv > 0 && d.store.CountEvents(m.ConversationID, "wake") >= cfg.Limits.MaxWakesPerConv {
 			continue
 		}
 		ids = append(ids, m.ID)
@@ -188,7 +188,7 @@ func (d *Daemon) wakeOpen(ad adapter.Adapter, m protocol.Message, si protocol.Se
 	if strings.HasPrefix(m.LastError, wakeFailed) {
 		return false // it failed once for this message: wait for the hooks
 	}
-	if d.store.CountEvents(m.ConversationID, "wake") >= cfg.Limits.MaxWakesPerConv {
+	if cfg.Limits.MaxWakesPerConv > 0 && d.store.CountEvents(m.ConversationID, "wake") >= cfg.Limits.MaxWakesPerConv {
 		return false
 	}
 	if bell {

@@ -17,7 +17,7 @@ you never have to mention PeerChirp. Behind the plugins is a single Go binary: a
 small local daemon with a SQLite message store, and one adapter per agent
 that drives the agent's own native resume and session interfaces.
 
-> **PeerChirp v0.2.0 is an early release.** The [live test results](docs/testing.md)
+> **PeerChirp v0.2.1 is an early release.** The [live test results](docs/testing.md)
 > cover the previous release line under its original name.
 
 ## Install
